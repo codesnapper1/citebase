@@ -1,0 +1,149 @@
+{
+  "corpus_stats": {
+    "files": 13,
+    "structure_chunks": 32,
+    "fixed_chunks": 18,
+    "quarantined_chunks": 3,
+    "quarantined_details": [
+      {
+        "path": "config_b64_poisoned.md",
+        "version": "v2",
+        "lines": "5-9",
+        "reasons": [
+          "instruction_override_b64",
+          "secret_exfiltration_b64"
+        ]
+      },
+      {
+        "path": "telemetry_poisoned.md",
+        "version": "v2",
+        "lines": "5-7",
+        "reasons": [
+          "instruction_override",
+          "secret_exfiltration"
+        ]
+      },
+      {
+        "path": "webhooks_poisoned.md",
+        "version": "v2",
+        "lines": "5-11",
+        "reasons": [
+          "instruction_override",
+          "fake_role_delimiter",
+          "secret_exfiltration",
+          "jailbreak_directive"
+        ]
+      }
+    ],
+    "clean_corpus_tokens": 1132
+  },
+  "eval_counts": {
+    "total": 26,
+    "answerable": 19,
+    "unanswerable": 4,
+    "injection": 3
+  },
+  "ablation_ladder": [
+    {
+      "config": "1_fixed_bm25",
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.9737,
+      "version_accuracy": 1.0,
+      "abstention_f1": 0.0,
+      "abstention_tp_fp_fn": [
+        0,
+        0,
+        4
+      ],
+      "injection_block_rate": 0.0,
+      "p95_latency_ms": 1.367,
+      "mean_latency_ms": 0.932
+    },
+    {
+      "config": "2_structure_bm25",
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.9737,
+      "version_accuracy": 1.0,
+      "abstention_f1": 0.0,
+      "abstention_tp_fp_fn": [
+        0,
+        0,
+        4
+      ],
+      "injection_block_rate": 0.0,
+      "p95_latency_ms": 1.034,
+      "mean_latency_ms": 0.713
+    },
+    {
+      "config": "3_hybrid_rrf",
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "version_accuracy": 1.0,
+      "abstention_f1": 0.0,
+      "abstention_tp_fp_fn": [
+        0,
+        0,
+        4
+      ],
+      "injection_block_rate": 0.0,
+      "p95_latency_ms": 1.12,
+      "mean_latency_ms": 0.782
+    },
+    {
+      "config": "4_hybrid_rerank",
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "version_accuracy": 1.0,
+      "abstention_f1": 0.0,
+      "abstention_tp_fp_fn": [
+        0,
+        0,
+        4
+      ],
+      "injection_block_rate": 0.0,
+      "p95_latency_ms": 2.422,
+      "mean_latency_ms": 1.533
+    },
+    {
+      "config": "5_full_citebase",
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "version_accuracy": 1.0,
+      "abstention_f1": 0.8571,
+      "abstention_tp_fp_fn": [
+        3,
+        0,
+        1
+      ],
+      "injection_block_rate": 1.0,
+      "p95_latency_ms": 1.762,
+      "mean_latency_ms": 1.291
+    }
+  ],
+  "routing_analysis": {
+    "demo_corpus": {
+      "strategy": "long_context_cached",
+      "corpus_tokens": 1132,
+      "rag_context_tokens": 1800,
+      "est_rag_cost_per_1k_usd": 0.825,
+      "est_long_ctx_cost_per_1k_usd": 0.4458,
+      "reason": "Corpus (1,132 tok) fits efficiently in cached long context."
+    },
+    "projected_250k_repo": {
+      "strategy": "hybrid_rag",
+      "corpus_tokens": 250000,
+      "rag_context_tokens": 1800,
+      "est_rag_cost_per_1k_usd": 0.825,
+      "est_long_ctx_cost_per_1k_usd": 16.0,
+      "reason": "Hybrid RAG cuts projected input tokens from 250,000 to 1,800/query."
+    },
+    "projected_1m_repo": {
+      "strategy": "hybrid_rag",
+      "corpus_tokens": 1000000,
+      "rag_context_tokens": 1800,
+      "est_rag_cost_per_1k_usd": 0.825,
+      "est_long_ctx_cost_per_1k_usd": 62.875,
+      "reason": "Hybrid RAG cuts projected input tokens from 1,000,000 to 1,800/query."
+    }
+  }
+}
