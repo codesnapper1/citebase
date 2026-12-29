@@ -121,15 +121,6 @@ python eval/run_eval.py
 | Sparse + dense fusion without magic weights | **Reciprocal Rank Fusion** (*Cormack et al., SIGIR 2009*) | [retrieval.py](src/citebase/retrieval.py) |
 | Golden-set regression & abstention benchmarking | Automated RAG evaluation (*RAGAs*, EACL 2024) | [eval/run_eval.py](eval/run_eval.py) |
 
-## Interview Deep-Dive Map
-
-| Likely Question | Verified Evidence in This Repo |
-|---|---|
-| *Why quarantine per chunk instead of dropping the whole file?* | In `paraphrased_poisoned.md`, the clean sibling section stays searchable while the poisoned section is blocked (`P(injection)=0.9944`). |
-| *What happens when a regex misses a polite attack?* | Layer 2 `gemini-decision-2` catches paraphrased injection in **465.5 ms** (`[]` regex miss → `true` blocked). |
-| *Why add a cost router before retrieval?* | At `1,132` tokens cached long-context wins (`\$0.45` vs `\$0.83/1k`); at `250k–1M` tokens Hybrid RAG cuts projected cost **94.8%–98.7%**. |
-| *How do you prevent hallucination on off-corpus questions?* | `unans_graphql` slipped past offline lexical gating (`Abstention F1 = 0.8571`) and was cleanly abstained once `--reranker decision2` was enabled. |
-
 ## Repository Layout
 
 ```text
